@@ -5,7 +5,7 @@ from app.models.user import ROle
 class UserCreate(BaseModel):
     email:EmailStr
     full_name:str = Field(min_length = 2, max_length = 100)
-    password: str = Field(min_length = 6, max_length = 10)
+    password: str = Field(min_length = 6, max_length = 20)
 
 class UserResponse(BaseModel):
     id: int

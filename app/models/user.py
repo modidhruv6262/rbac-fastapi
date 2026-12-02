@@ -14,7 +14,7 @@ class User(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key = True, index = True)
     email: Mapped[str] = mapped_column(String(255), unique = True, index = True, nullable = False)
-    fill_name: Mapped[str] = mapped_column(String(100), nullable = False, index = True, unique = False)
+    full_name: Mapped[str] = mapped_column(String(100), nullable = False, index = True, unique = False)
     hashed_password: Mapped[str] = mapped_column(String(255), nullable = False)
     role: Mapped[ROle] = mapped_column(Enum(ROle), default = ROle.USER, nullable = False)
     is_active: Mapped[bool] = mapped_column(Boolean, default = True, nullable = False)
