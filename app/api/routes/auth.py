@@ -6,6 +6,7 @@ from app.schemas.auth import Token
 from app.schemas.user import UserCreate, UserResponse
 from app.db.session import get_db
 from app.models.user import User, ROle
+from app.api.deps import get_current_user
 
 
 router = APIRouter(prefix = "/auth", tags = ["Authentication"])
@@ -53,3 +54,7 @@ def login(
         data={"sub": str(user.id), "role": user.role.value}
     )
     return Token(access_token=access_token)
+
+@router.get("/me", response_model=UserResponse)
+def read_me(current_user: User = Depends(get_current_user)):
+    return current_user
