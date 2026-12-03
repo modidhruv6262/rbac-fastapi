@@ -14,4 +14,19 @@ class UserResponse(BaseModel):
     role: ROle
     is_active: bool
     created_at: datetime
-    model_config = ConfigDict(from_attributes = True)
+    model_config = ConfigDict(from_attributes = True)    model_config = ConfigDict(from_attributes = True)
+
+
+class UserUpdate(BaseModel):
+    full_name: str = Field(min_length=2, max_length=100)
+
+
+class UserStatusUpdate(BaseModel):
+    is_active: bool
+
+
+class UserRoleUpdate(BaseModel):
+    role: ROle
+
+
+
